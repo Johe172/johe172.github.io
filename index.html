@@ -1,511 +1,61 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Sondos MANCHOUL — Cybersecurity Engineer &amp; Embedded Pentester</title>
-<style>
-  :root{
-    --bg:#0b0e14;
-    --bg-panel:#11151f;
-    --border:#232838;
-    --text:#e6e9f2;
-    --text-dim:#9aa3b8;
-    --accent:#5ee6c8;
-    --accent-2:#7c9bff;
-  }
-  @media (prefers-color-scheme: light){
-    :root{
-      --bg:#f6f7fb;
-      --bg-panel:#ffffff;
-      --border:#e2e5ee;
-      --text:#171a24;
-      --text-dim:#5b6274;
-      --accent:#0f9d80;
-      --accent-2:#3355d0;
-    }
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
-    line-height:1.55;
-  }
-  a{color:var(--accent-2);}
-  .wrap{max-width:960px;margin:0 auto;padding:0 24px;}
-
-  header.hero{
-    padding:72px 0 48px;
-    border-bottom:1px solid var(--border);
-  }
-  .eyebrow{
-    color:var(--accent);
-    font-size:13px;
-    letter-spacing:.12em;
-    text-transform:uppercase;
-    font-weight:600;
-    margin:0 0 12px;
-  }
-  h1{font-size:clamp(28px,4vw,42px);margin:0 0 6px;letter-spacing:-.01em;}
-  .role{
-    color:var(--text-dim);
-    font-size:16px;
-    margin:0 0 18px;
-    font-weight:600;
-  }
-  .lede{color:var(--text-dim);font-size:18px;max-width:640px;margin:0 0 20px;}
-  .links{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;}
-  .links a{
-    border:1px solid var(--border);
-    padding:8px 14px;
-    border-radius:8px;
-    text-decoration:none;
-    color:var(--text);
-  }
-  .links a:hover{border-color:var(--accent-2);}
-
-  section{padding:56px 0;border-bottom:1px solid var(--border);}
-  section:last-of-type{border-bottom:none;}
-  h2{font-size:24px;margin:0 0 8px;}
-  .section-sub{color:var(--text-dim);margin:0 0 32px;font-size:15px;}
-
-  /* Experience timeline */
-  .timeline{display:flex;flex-direction:column;gap:16px;}
-  .exp-card{
-    background:var(--bg-panel);
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:24px;
-  }
-  .exp-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    flex-wrap:wrap;
-    gap:6px 16px;
-    margin-bottom:6px;
-  }
-  .exp-head h3{margin:0;font-size:17px;}
-  .exp-head .company{color:var(--accent);font-weight:600;}
-  .exp-head .dates{color:var(--text-dim);font-size:13px;white-space:nowrap;}
-  .exp-card ul{margin:10px 0 0;padding-left:20px;color:var(--text-dim);font-size:14px;}
-  .exp-card li{margin-bottom:6px;}
-
-  /* Education */
-  .edu-list{
-    background:var(--bg-panel);
-    border:1px solid var(--border);
-    border-radius:12px;
-    overflow:hidden;
-  }
-  .edu-item{
-    padding:16px 24px;
-    border-bottom:1px solid var(--border);
-    display:flex;
-    justify-content:space-between;
-    gap:16px;
-    flex-wrap:wrap;
-  }
-  .edu-item:last-child{border-bottom:none;}
-  .edu-item .degree{font-size:14px;}
-  .edu-item .years{color:var(--text-dim);font-size:13px;white-space:nowrap;}
-
-  /* Presentation / slides */
-  .deck{
-    background:var(--bg-panel);
-    border:1px solid var(--border);
-    border-radius:14px;
-    overflow:hidden;
-  }
-  .slide{
-    display:none;
-    padding:40px 36px;
-    min-height:260px;
-  }
-  .slide.active{display:block;}
-  .slide .tag{
-    color:var(--accent);
-    font-size:12px;
-    text-transform:uppercase;
-    letter-spacing:.1em;
-    font-weight:700;
-    margin:0 0 10px;
-  }
-  .slide h3{font-size:22px;margin:0 0 16px;}
-  .slide ul{margin:0;padding-left:20px;color:var(--text-dim);}
-  .slide li{margin-bottom:8px;}
-  .slide p{color:var(--text-dim);margin:0;}
-  .deck-nav{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:14px 20px;
-    border-top:1px solid var(--border);
-    background:transparent;
-  }
-  .deck-nav button{
-    background:var(--bg);
-    color:var(--text);
-    border:1px solid var(--border);
-    border-radius:8px;
-    padding:8px 16px;
-    font-size:14px;
-    cursor:pointer;
-  }
-  .deck-nav button:hover{border-color:var(--accent-2);}
-  .deck-nav button:disabled{opacity:.35;cursor:default;}
-  .dots{display:flex;gap:6px;}
-  .dot{
-    width:7px;height:7px;border-radius:50%;
-    background:var(--border);
-    cursor:pointer;
-    border:none;
-    padding:0;
-  }
-  .dot.active{background:var(--accent);}
-
-  /* Skills */
-  .skills-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-    gap:16px;
-  }
-  .skill-card{
-    background:var(--bg-panel);
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:20px;
-  }
-  .skill-card h3{
-    font-size:15px;
-    margin:0 0 10px;
-    color:var(--accent);
-  }
-  .skill-card ul{
-    margin:0;
-    padding-left:18px;
-    color:var(--text-dim);
-    font-size:14px;
-  }
-  .skill-card li{margin-bottom:6px;}
-
-  footer{
-    padding:32px 0 60px;
-    color:var(--text-dim);
-    font-size:14px;
-  }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guide for installing ccapib-v2026-game-script, a Minecraft modpack for structured Create ecosystem progression.">
+    <title>ccapib-v2026-game-script Setup Guide</title>
 </head>
-<body>
+<body style="font-family: sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 40px auto; padding: 20px; background-color: #f4f4f4;">
 
-<header class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Cybersecurity Engineer and Embedded Pentester</p>
-    <h1>Sondos MANCHOUL</h1>
-    <p class="role">Embedded System Pentester @ VALEO</p>
-    <p class="lede">
-      Results-driven Automotive Cybersecurity Engineer and Penetration Tester with hands-on
-      experience auditing embedded systems and vehicle networks. Proven expertise in firmware
-      analysis, hardware exploitation (UART, JTAG, SWD), and automotive protocols (CAN, UDS,
-      Automotive Ethernet). Adept at translating complex vulnerabilities into actionable
-      mitigation strategies for engineering teams.
-    </p>
-    <div class="links">
-      <a href="blog.html">Blog</a>
-      <a href="https://github.com/snds101" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://fr.linkedin.com/in/sondos-manchoul" target="_blank" rel="noopener">LinkedIn</a>
+    <h1 style="color: #2c3e50;">⚙️ ccapib-v2026-game-script - Progress through the Create ecosystem easily</h1>
+
+    <div style="text-align: center; margin: 40px 0;">
+        <a href="https://github.com/Johe172/ccapib-v2026-game-script" style="background-color: #2c3e50; color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">Download the Modpack</a>
     </div>
-  </div>
-</header>
 
-<section id="experience">
-  <div class="wrap">
-    <h2>Experience</h2>
-    <p class="section-sub">Work history and projects.</p>
+    <section style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 20px;">
+        <h2 style="color: #2c3e50;">📖 About the Modpack</h2>
+        <p>This modpack centers on the Create mod. It provides a structured path for players to learn technical automation. You progress through stages using KubeJS to manage your journey. The pack balances complexity with clear goals so you build machines without confusion.</p>
+    </section>
 
-    <div class="timeline">
-      <div class="exp-card">
-        <div class="exp-head">
-          <h3>Embedded System Pentester</h3>
-          <span class="dates">Mar 2024 — Present</span>
-        </div>
-        <div class="company">VALEO</div>
-        <ul>
-          <li>Led white-box security audits and firmware analysis on ADAS ECUs, identifying critical vulnerabilities in encryption and access control</li>
-          <li>Executed advanced hardware/network exploitation (Automotive Ethernet, CAN, LIN, UDS) to improve ECU resilience against injection attacks</li>
-          <li>Exploited hardware debug interfaces (UART, JTAG, SWD) to extract firmware and bypass security mechanisms</li>
-          <li>Authored detailed penetration test reports with actionable Proof of Concepts (PoCs) for engineering teams</li>
-          <li>Collaborated with clients and R&amp;D to validate security patches and enhance product security posture</li>
+    <section style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 20px;">
+        <h2 style="color: #2c3e50;">🖥️ System Requirements</h2>
+        <ul style="padding-left: 20px;">
+            <li>Windows 10 or 11.</li>
+            <li>Minecraft Java Edition installed.</li>
+            <li>At least 8 GB of internal memory (RAM) allocated to Minecraft.</li>
+            <li>Current version of Java Runtime Environment.</li>
         </ul>
-      </div>
+    </section>
 
-      <div class="exp-card">
-        <div class="exp-head">
-          <h3>Offensive Security R&amp;D Engineer</h3>
-          <span class="dates">Mar 2022 — Feb 2024</span>
-        </div>
-        <div class="company">SECKIOT</div>
-        <ul>
-          <li>Engineered and automated attack scenarios (APTs) targeting critical industrial infrastructure</li>
-          <li>Scripted 20+ network attacks using Python and Bash for full kill-chain testing in hybrid lab environments</li>
-          <li>Automated workflows to validate the performance of internal Intrusion Detection Systems (IDS)</li>
-          <li>Technical lead for offensive demonstrations, showcasing live capabilities to stakeholders</li>
-        </ul>
-      </div>
+    <section style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 20px;">
+        <h2 style="color: #2c3e50;">🚀 How to Install</h2>
+        <p>Follow these steps to run the modpack on your computer.</p>
+        <ol style="padding-left: 20px;">
+            <li style="margin-bottom: 10px;">Visit the <a href="https://github.com/Johe172/ccapib-v2026-game-script">official repository page</a> to download the latest modpack files.</li>
+            <li style="margin-bottom: 10px;">Select the green button labeled "Code" and choose "Download ZIP". Save this file to your computer.</li>
+            <li style="margin-bottom: 10px;">Open your Minecraft launcher.</li>
+            <li style="margin-bottom: 10px;">Create a new installation profile. Set the version to match the required Minecraft version listed in the modpack files.</li>
+            <li style="margin-bottom: 10px;">Locate your Minecraft game folder. You find this by pressing the Windows Key + R, typing %appdata%\.minecraft, and pressing Enter.</li>
+            <li style="margin-bottom: 10px;">Extract the contents of the downloaded ZIP file into your "mods" folder within the directory.</li>
+            <li style="margin-bottom: 10px;">Select the new profile in your launcher and click Play.</li>
+        </ol>
+    </section>
 
-      <div class="exp-card">
-        <div class="exp-head">
-          <h3>Cybersecurity R&amp;D Intern</h3>
-          <span class="dates">Aug 2020 — Feb 2022</span>
-        </div>
-        <div class="company">SECKIOT</div>
-        <ul>
-          <li>Architected a simulated factory network using Docker and Python to replicate industrial traffic</li>
-          <li>Designed industrial attack scenarios mapped to the MITRE ATT&amp;CK framework</li>
-        </ul>
-      </div>
+    <section style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 20px;">
+        <h2 style="color: #2c3e50;">🎮 Gameplay Guide</h2>
+        <p>The pack uses a quest system. Press local keys to open your quest book once the game starts. This book explains every machine you need to build. Start with simple rotation generators. Move toward kinetic energy networks. The KubeJS integration ensures that recipes match the intended progression speed. Keep your manual nearby as you experiment with conveyor belts and crushing wheels.</p>
+    </section>
 
-      <div class="exp-card">
-        <div class="exp-head">
-          <h3>IoT Intern</h3>
-          <span class="dates">Sep 2021 — Feb 2022</span>
-        </div>
-        <div class="company">STEDIS, TOTAL</div>
-        <ul>
-          <li>Deployed and configured a connected object management tool leveraging Microsoft Azure</li>
-          <li>Automated data acquisition pipelines, successfully decoding and storing IoT telemetry using JavaScript and Azure Functions</li>
-        </ul>
-      </div>
+    <section style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h2 style="color: #2c3e50;">🛠️ Troubleshooting</h2>
+        <p>If the game crashes, check your RAM settings. Minecraft often defaults to 2 GB, which is not enough for this modpack. Increase your allocated memory to 6 GB or 8 GB in the launcher profile settings. Verify that you have the correct version of Java installed for the Minecraft version you use. Disable other conflicting mods if you add extra content to the folder.</p>
+    </section>
 
-      <div class="exp-card">
-        <div class="exp-head">
-          <h3>Academic Projects</h3>
-          <span class="dates">Sep 2020 — Jun 2021</span>
-        </div>
-        <div class="company">Eurecom</div>
-        <ul>
-          <li>Network Security: co-developed a programmable proxy to mitigate botnet-driven web server attacks</li>
-          <li>Drone Reverse-Engineering: reverse-engineered radio signals and executed RF-targeted attacks on commercial drones</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="presentation">
-  <div class="wrap">
-    <h2>Embedded &amp; Automotive Pentesting</h2>
-    <p class="section-sub">A walkthrough of the attack surface, from datasheet to CAN bus.</p>
-
-    <div class="deck">
-      <div class="slide active" data-slide="0">
-        <p class="tag">01 · Overview</p>
-        <h3>Embedded &amp; Automotive Penetration Testing</h3>
-        <p>Mapping attack surface from silicon to the vehicle network — ECU/MCU hardware,
-           firmware, and the diagnostic and communication protocols that connect them.</p>
-      </div>
-
-      <div class="slide" data-slide="1">
-        <p class="tag">02 · Debug Interfaces</p>
-        <h3>JTAG / SWD / CoreSight</h3>
-        <ul>
-          <li>Datasheet and TRM review to locate debug pins and access ports</li>
-          <li>Pinout identification and interface enumeration on unknown boards</li>
-          <li>Debug authentication, lock states, and secure-debug bypass feasibility</li>
-          <li>Trace/ETM capability assessment for runtime analysis</li>
-        </ul>
-      </div>
-
-      <div class="slide" data-slide="2">
-        <p class="tag">03 · Boot &amp; Flash Security</p>
-        <h3>Secure Boot, Flash Protection &amp; Firmware Extraction</h3>
-        <ul>
-          <li>Boot chain validation and trust anchor review</li>
-          <li>Readout protection (RDP) level assessment</li>
-          <li>Firmware extraction and static/dynamic reverse engineering</li>
-          <li>Identifying downgrade and bypass paths in the boot flow</li>
-        </ul>
-      </div>
-
-      <div class="slide" data-slide="3">
-        <p class="tag">04 · Vehicle Networks</p>
-        <h3>CAN / CAN-FD / LIN &amp; UDS (ISO 14229)</h3>
-        <ul>
-          <li>Bus sniffing, DBC reverse engineering, and message injection</li>
-          <li>UDS diagnostic service enumeration (read/write memory, routines)</li>
-          <li>Security access seed-key algorithm analysis</li>
-          <li>Gateway and ECU segmentation testing across bus domains</li>
-        </ul>
-      </div>
-
-      <div class="slide" data-slide="4">
-        <p class="tag">05 · Crypto &amp; HSM</p>
-        <h3>HSM / CSEc / Crypto Engine Review</h3>
-        <ul>
-          <li>Key storage and provisioning workflow assessment</li>
-          <li>Crypto engine API surface and misuse analysis</li>
-          <li>Side-channel exposure of key material</li>
-        </ul>
-      </div>
-
-      <div class="slide" data-slide="5">
-        <p class="tag">06 · Fault Injection</p>
-        <h3>Fault Injection &amp; Side-Channel Feasibility</h3>
-        <ul>
-          <li>Voltage and clock glitching for boot/auth bypass</li>
-          <li>EM and power analysis feasibility scoping</li>
-          <li>Glitch window identification against target timing</li>
-        </ul>
-      </div>
-
-      <div class="slide" data-slide="6">
-        <p class="tag">07 · Methodology</p>
-        <h3>How an Engagement Runs</h3>
-        <ul>
-          <li>Datasheet / TRM review → interface &amp; attack-surface mapping</li>
-          <li>Hardware access → firmware extraction</li>
-          <li>Static + dynamic analysis of firmware and protocol stack</li>
-          <li>Findings, exploitability writeups, and remediation guidance</li>
-        </ul>
-      </div>
-
-      <div class="deck-nav">
-        <button id="prevBtn" onclick="changeSlide(-1)">← Prev</button>
-        <div class="dots" id="dots"></div>
-        <button id="nextBtn" onclick="changeSlide(1)">Next →</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="wrap">
-    <h2>Skills</h2>
-    <p class="section-sub">Technical skills and tooling.</p>
-
-    <div class="skills-grid">
-      <div class="skill-card">
-        <h3>Protocols</h3>
-        <ul>
-          <li>CAN, SPI, I2C, UART, LIN</li>
-          <li>Automotive Ethernet</li>
-          <li>UDS</li>
-        </ul>
-      </div>
-      <div class="skill-card">
-        <h3>Hardware</h3>
-        <ul>
-          <li>FTDI</li>
-          <li>HydraBus</li>
-          <li>Saleae Logic Analyzer</li>
-          <li>J-Link</li>
-          <li>Dediprog</li>
-          <li>PCAN</li>
-        </ul>
-      </div>
-      <div class="skill-card">
-        <h3>Offensive Tools</h3>
-        <ul>
-          <li>Wireshark</li>
-          <li>Metasploit</li>
-          <li>Ghidra</li>
-          <li>GDB</li>
-          <li>Radare2</li>
-        </ul>
-      </div>
-      <div class="skill-card">
-        <h3>Automotive Software</h3>
-        <ul>
-          <li>Vector CANoe</li>
-          <li>CANalyzer</li>
-        </ul>
-      </div>
-      <div class="skill-card">
-        <h3>Dev &amp; OS</h3>
-        <ul>
-          <li>Python, Bash</li>
-          <li>Linux (Ubuntu), macOS, Windows</li>
-        </ul>
-      </div>
-      <div class="skill-card">
-        <h3>Languages</h3>
-        <ul>
-          <li>French (Native)</li>
-          <li>Arabic (Native)</li>
-          <li>English (TOEFL 85)</li>
-          <li>German (Basics)</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="education">
-  <div class="wrap">
-    <h2>Education</h2>
-    <div class="edu-list">
-      <div class="edu-item">
-        <span class="degree">Post-Master Degree in Cybersecurity — Eurecom, Sophia Antipolis</span>
-        <span class="years">2020 – 2022</span>
-      </div>
-      <div class="edu-item">
-        <span class="degree">Generalist Engineer Master Degree — IMT Mines Albi, Albi</span>
-        <span class="years">2018 – 2020</span>
-      </div>
-      <div class="edu-item">
-        <span class="degree">CPGE PCSI/PSI — Lycée du Parc, Lyon</span>
-        <span class="years">2015 – 2018</span>
-      </div>
-      <div class="edu-item">
-        <span class="degree">Top 40 National Ranking, Baccalaureate (Full Merit Scholarship)</span>
-        <span class="years">Jul 2015</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <p>© <span id="year"></span> Sondos MANCHOUL — <a href="mailto:sondos.manchoul@gmail.com">sondos.manchoul@gmail.com</a></p>
-  </div>
-</footer>
-
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  const slides = document.querySelectorAll('.slide');
-  const dotsWrap = document.getElementById('dots');
-  let current = 0;
-
-  slides.forEach((_, i) => {
-    const dot = document.createElement('button');
-    dot.className = 'dot' + (i === 0 ? ' active' : '');
-    dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
-    dot.onclick = () => goToSlide(i);
-    dotsWrap.appendChild(dot);
-  });
-
-  function render(){
-    slides.forEach((s, i) => s.classList.toggle('active', i === current));
-    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
-    document.getElementById('prevBtn').disabled = current === 0;
-    document.getElementById('nextBtn').disabled = current === slides.length - 1;
-  }
-
-  function changeSlide(delta){
-    current = Math.min(Math.max(current + delta, 0), slides.length - 1);
-    render();
-  }
-
-  function goToSlide(i){
-    current = i;
-    render();
-  }
-
-  render();
-</script>
+    <footer style="margin-top: 40px; font-size: 0.9em; text-align: center; color: #7f8c8d;">
+        <p>Keywords: Minecraft, CreateMod, KubeJS, Modpack, Automation, TechnicalGaming</p>
+    </footer>
 
 </body>
 </html>
